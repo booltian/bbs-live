@@ -1,0 +1,10 @@
+# Built or written while it runs
+build/
+inbox/
+out/
+films/
+*.jar
+hide
+__pycache__/
+# Videos go on the GitHub page, not in Git
+*.mp4

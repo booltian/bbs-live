@@ -1,0 +1,92 @@
+"""Drives the "BBS Test" copy of Minecraft without the screen. Example films: ambush.py and eyes.py, made with kit.py.
+
+python live.py build            compile the add-on (the game must be closed)
+python live.py start [world]    install the add-on, start the game hidden and wait for the world
+python live.py run <file.job>   run a job (steps: see README.md) and print the result
+python live.py stop             save and close the game
+"""
+import os, shutil, subprocess, sys, time, zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRISM = Path(os.environ["APPDATA"]) / "PrismLauncher"
+GAME = PRISM / "instances/BBS Test/minecraft"
+JAVAC = PRISM / "java/java-runtime-delta/bin/javac.exe"
+LAUNCHER = Path(os.environ["LOCALAPPDATA"]) / "Programs/PrismLauncher/prismlauncher.exe"
+TEXTURES = GAME / "config/bbs/assets/textures/bbslive"
+JAR, INBOX, OUT = HERE / "bbs-live.jar", HERE / "inbox", HERE / "out"
+
+
+def build():
+    classes = HERE / "build"
+    shutil.rmtree(classes, ignore_errors=True)
+    jars = [next((GAME / ".fabric/remappedJars").rglob("client-intermediary.jar"))]
+    jars += (GAME / "mods").glob("*.jar")
+    jars += (GAME / ".fabric/processedMods").glob("*.jar")
+    for part in ("net/fabricmc", "org/joml", "org/lwjgl", "com/mojang", "com/google/code/gson"):
+        jars += (PRISM / "libraries" / part).rglob("*.jar")
+    subprocess.run([JAVAC, "-proc:none", "-nowarn", "--release", "21", "-d", classes, "-cp", os.pathsep.join(map(str, jars)),
+                    *(HERE / "src").rglob("*.java")], check=True)
+    with zipfile.ZipFile(JAR, "w") as z:
+        for f in (HERE / "src").glob("*.json"):
+            z.write(f, f.name)
+        z.writestr("dir.txt", str(HERE))
+        for c in classes.rglob("*.class"):
+            z.write(c, c.relative_to(classes).as_posix())
+    print("built", JAR)
+
+
+def zombie_skin():
+    """Minecraft's zombie texture has no left arm and leg of its own (the game mirrors them); a player model needs them."""
+    from PIL import Image
+    jar = next((PRISM / "libraries/com/mojang/minecraft/1.21.11").glob("*client*.jar"))
+    with zipfile.ZipFile(jar) as z, z.open("assets/minecraft/textures/entity/zombie/zombie.png") as f:
+        skin = Image.open(f).convert("RGBA")
+    skin.paste(skin.crop((40, 16, 56, 32)), (32, 48))
+    skin.paste(skin.crop((0, 16, 16, 32)), (16, 48))
+    skin.save(TEXTURES / "zombie.png")
+
+
+def run(text, timeout=600):
+    INBOX.mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True)
+    name = str(time.time_ns())
+    tmp = INBOX / (name + ".tmp")
+    tmp.write_text(text, encoding="utf8")
+    tmp.rename(INBOX / (name + ".job"))
+    result, end = OUT / (name + ".result"), time.time() + timeout
+    crashes = set((GAME / "crash-reports").glob("*.txt"))
+    while not result.exists():
+        crash = set((GAME / "crash-reports").glob("*.txt")) - crashes
+        if crash or time.time() > end:
+            (INBOX / (name + ".job")).unlink(missing_ok=True)
+            sys.exit(f"the game crashed: {crash.pop()}" if crash else "no answer from the game")
+        time.sleep(0.2)
+    state, _, log = result.read_text(encoding="utf8").partition("\n")
+    result.unlink()
+    print(log + state)
+    return state == "done"
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else ""
+    if what == "build":
+        build()
+    elif what == "start":
+        world = sys.argv[2] if len(sys.argv) > 2 else "New World"
+        (HERE / "hide").touch()
+        shutil.copy2(JAR, GAME / "mods" / JAR.name)
+        shutil.copytree(HERE / "art", TEXTURES, dirs_exist_ok=True)
+        zombie_skin()
+        subprocess.Popen([LAUNCHER, "--launch", "BBS Test", "--world", world], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sys.exit(not run("world\nwait 40", 240))
+    elif what == "run":
+        sys.exit(not run(Path(sys.argv[2]).read_text(encoding="utf8")))
+    elif what == "stop":
+        sys.exit(not run("quit", 30))
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

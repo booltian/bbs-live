@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "bbs_live",
+  "version": "1.0.0",
+  "name": "BBS Live",
+  "description": "Runs BBS film jobs from a folder, without the mouse.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["bbslive.Live"] },
+  "mixins": ["bbslive.mixins.json"],
+  "depends": { "minecraft": "1.21.11", "bbs": ">=2.7-1.21.11", "fabric-api": "*", "iris": "*" }
+}
