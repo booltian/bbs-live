@@ -25,7 +25,7 @@ is the same place seen through the hero's eyes.
 | ![Uppercut](media/uppercut.jpg) | ![Dash](media/dash.jpg) | ![Through the hero's eyes](media/eyes.jpg) |
 |---|---|---|
 
-<!-- When publishing: edit this file on GitHub and drag the three videos in here, so they play on the page. -->
+<!-- When publishing: edit this file on GitHub and drag the three videos in here, so they play on the page (10 MB each at most on a free plan). -->
 
 ## What you can control
 
@@ -161,6 +161,7 @@ A job may take up to an hour. Export at 1280x720 without motion blur while you w
 - **Music**: put every cut on a beat. In `watchman.py` one beat is 16 ticks.
 - **Sound that vanishes**: Minecraft sends a sound only to players within 16 blocks. Move the player along with the camera (`tp`), as a spectator so nobody sees them.
 - **Mobs**: a held item does not follow a posed arm. `watchman.py` uses a separate prop for the flower.
+- **Appearing actors**: show or hide someone only on a cut, and have walkers already walking when the shot starts.
 - **Hits**: show a clear wind-up, freeze both fighters for about 4 ticks on contact, then send the loser flying.
 - **Flashes**: two ticks of white is enough.
 - **Lights**: an intensity of 0.2 to 0.5 is plenty; 2 burns out. For a light that must reach fighters behind a sword arc, set `shadows=False`.

@@ -9,10 +9,10 @@ from kit import *
 GX, GZ, G = 406, 408, 229        # middle of the peak; G is the top block, feet stand on G + 1. Clouds hang at 192, below it
 F = G + 1
 TOWER = (393, G, 393)            # corner of Minecraft's own outpost tower, 15 x 21 x 15
-LEDGE = (407.15, 243.0, 400.5)   # the gap in the top railing, facing the sunrise (+x)
+LEDGE = (406.78, 243.0, 400.5)   # the gap in the top railing, facing the sunrise (+x)
 CAGE = (415.0, F, 406.0)         # middle of the cage; its gate is on the west side, at x 413
 LX, LY, LZ = LEDGE
-LY -= .72                        # sitting: hips on the edge
+LY -= .55                        # sitting: hips on top of the log, coat hidden inside it
 
 # ---- the shots and how long they last. One beat of the music is 16 ticks, so every cut lands on a beat
 LENGTH = dict(dawn=96, ledge=80, face=64, down=48, cage=64, day=112, camp=80, bars=64, gate=64, free=64, rise=96, alone=64, again=96, gift=80, end=112)
@@ -79,7 +79,7 @@ def peaks():
 # ---- the watchman. A mob's joints: +x swings a limb back and tips the head down, +y turns the head to its right
 def sit(head=(4, 0, 0), swing=0, right=(-14, 0, 5), left=(-14, 0, -5)):
     """On the ledge: legs over the edge, swinging a little."""
-    return pose(head=head, body=(0, 0, 0), right_arm=right, left_arm=left, right_leg=(-52 + swing, 6, 0), left_leg=(-52 - swing, -6, 0))
+    return pose(head=head, body=(0, 0, 0), right_arm=right, left_arm=left, right_leg=(-80 + swing, 6, 0), left_leg=(-80 - swing, -6, 0))
 
 
 def stand(head=(0, 0, 0), right=(0, 0, 4), left=(0, 0, -4)):
@@ -94,7 +94,7 @@ def legs(start, end, *heads):
         k = 0 if b is None else (t - a[0]) / (b[0] - a[0])
         k = k * k * (3 - 2 * k)
         head = [p + ((b or a)[1][i] - p) * k for i, p in enumerate(a[1])]
-        out.append((t, sit(head, 9 * math.sin((t - start) / 20 * math.pi))))
+        out.append((t, sit(head, 7 * math.sin((t - start) / 20 * math.pi))))
     return out
 
 
@@ -174,7 +174,7 @@ def crossbow(name, x, y, z, turn, start, end):
 
 def flower():
     """A held item does not follow a posed mob's arm, so once given, the flower is a prop of its own: from the allay's hands into his."""
-    path = [(FLOWER, 407.75, 243.3, 401.35), (FLOWER + 12, 407.62, 243.12, 400.68)]
+    path = [(FLOWER, 407.7, 243.35, 401.35), (FLOWER + 12, 407.25, 243.29, 400.68)]
     scale = {"t": [0., 0., 0.], "s": [.6, .6, .6], "r": [math.radians(8), 0., 0.], "r2": [0., 0., 0.]}
     a = actor("flower", {"id": "bbs:block", "block_state": {"Name": "minecraft:poppy"}, "transform": scale}, yaw=90, **{n: keys(*((p[0], p[i]) for p in path), interp="sine_inout") for i, n in ((1, "x"), (2, "y"), (3, "z"))},
               tracks={"visible": keys((0, False), (FLOWER, True), interp="constant", kind="boolean")})
@@ -184,11 +184,11 @@ def flower():
 # ---- the others: a patrol, someone practising, and two by the fire who never look up
 def others():
     day = lambda a, b: {"visible": keys((0, False), (a, True), (b, False), interp="constant", kind="boolean")}
-    c = [actor(f"patrol_{i}", mob("pillager"), x=keys((DAY + i * 7, 388.), (DAY + 100 + i * 7, 426.)), y=F, z=keys((DAY + i * 7, 424.), (DAY + 100 + i * 7, 412.)), yaw=252, item="minecraft:crossbow", tracks=day(DAY + i * 7, CAMP)) for i in range(3)]
+    c = [actor(f"patrol_{i}", mob("pillager"), x=keys((DAY, 395. - 2.6 * i), (CAMP, 423. - 2.6 * i)), y=F, z=426.2, yaw=270, item="minecraft:crossbow", tracks=day(DAY, CAMP)) for i in range(3)]
     c.append(actor("archer", mob("pillager"), x=415., y=F, z=392.5, yaw=270, item="minecraft:crossbow", tracks=day(0, CAMP)))
-    chat = lambda s, a: poses(*((t, pose(head=(8 + a * (t // 20 % 2), s * (12 + 10 * (t // 40 % 2)), 0), body=(0, 0, 0), right_arm=(-30 - 12 * (t // 20 % 3), 0, 0), left_arm=(-30, 0, 0), right_leg=(-82, 8, 0), left_leg=(-82, -8, 0))) for t in range(CAMP - 20, AGAIN, 20)))
+    chat = lambda s, a: poses(*((t, pose(head=(8 + a * (t // 20 % 2), s * (12 + 10 * (t // 40 % 2)), 0), body=(0, 0, 0), right_arm=(-30 - 12 * (t // 20 % 3), 0, 0), left_arm=(-30, 0, 0), right_leg=(-82, 8, 0), left_leg=(-82, -8, 0))) for t in range(DAY, AGAIN, 20)))
     for i, (x, yaw, s) in enumerate(((405.0, 200., 1), (410.0, 160., -1))):
-        c.append(actor(f"fire_{i}", mob("pillager"), x=x, y=F + .3, z=422.35, yaw=yaw, pose=chat(s, 6), tracks=day(DAY + 90, AGAIN)))
+        c.append(actor(f"fire_{i}", mob("pillager"), x=x, y=F + .42, z=422.35, yaw=yaw, pose=chat(s, 6), tracks=day(DAY, AGAIN)))
     return c
 
 
@@ -200,8 +200,8 @@ def camera():
     shots = [
         shot(0, A("dawn"), [(0, (347, 239, 427), (404, 241, 402)), (A("dawn"), (355, 240.5, 423), (404, 241.5, 402))], [(0, 50), (A("dawn"), 47)]),
         shot(LEDGE_AT, A("ledge"), [(0, (402.0, 244.9, 398.4), (409, 243.9, 401.2)), (A("ledge"), (403.4, 244.6, 399.0), (409, 243.8, 401.2))], [(0, 58), (A("ledge"), 54)]),
-        shot(FACE, A("face"), [(0, (409.3, 243.75, 403.1), face), (A("face"), (409.1, 243.7, 402.8), face)], [(0, 42), (A("face"), 38)]),
-        shot(DOWN, A("down"), [(0, (406.95, 246.1, 399.0), (414.0, 230, 405.0)), (A("down"), (407.1, 245.7, 399.1), (414.3, 230, 405.3))], [(0, 58), (A("down"), 50)]),
+        shot(FACE, A("face"), [(0, (408.95, 243.9, 403.1), face), (A("face"), (408.75, 243.85, 402.8), face)], [(0, 42), (A("face"), 38)]),
+        shot(DOWN, A("down"), [(0, (406.7, 246.1, 399.0), (413.7, 230, 405.0)), (A("down"), (406.85, 245.7, 399.1), (414.0, 230, 405.3))], [(0, 58), (A("down"), 50)]),
         shot(CAGE_AT, A("cage"), [(0, (413.9, 231.9, 401.5), (415, 231.45, 406)), (A("cage"), (414.3, 231.7, 402.1), (414.9, 231.55, 406))], [(0, 48), (A("cage"), 44)]),
         shot(DAY, A("day"), [(0, (404, 241, 459), (406, 238.5, 405)), (A("day"), (404.5, 240, 453), (406, 238.5, 405))], [(0, 52), (A("day"), 50)]),
         shot(CAMP, A("camp"), [(0, (406.4, 231.5, 426.8), (407.2, 231.6, 410)), (A("camp"), (407.4, 231.4, 426.4), (408.8, 231.6, 410))], [(0, 50), (A("camp"), 47)]),
@@ -211,8 +211,8 @@ def camera():
         shot(RISE, A("rise"), [(0, (409.7, 230.6, 410.6), (411.2, 232.0, 406)), *((14 + i * 5, (409.7 - i * .02, 230.6, 410.6 + i * .03), (411.2 + i / 8, F + 2 + 27 * (i / 12) ** 1.6, 406)) for i in range(0, 13, 3)), (A("rise"), (409.4, 230.6, 411.0), (412.8, F + 32, 406))], [(0, 62), (A("rise"), 68)]),
         shot(ALONE, A("alone"), [(0, (413.6, 231.75, 407.1), (411.2, 231.55, 406)), (A("alone"), (413.9, 231.7, 407.3), (411.2, 231.45, 406))], [(0, 42), (A("alone"), 42)]),
         shot(AGAIN, A("again"), [(0, (402.0, 244.9, 398.4), (409, 243.9, 401.2)), (A("again"), (403.4, 244.6, 399.0), (409, 243.8, 401.5))], [(0, 58), (A("again"), 54)]),
-        shot(GIFT, A("gift"), [(0, (410.7, 244.2, 402.4), (407.4, 243.7, 401.1)), (A("gift"), (410.3, 244.1, 402.1), (407.4, 243.7, 401.1))], [(0, 46), (A("gift"), 42)]),
-        shot(LAST, A("end"), [(0, (411.6, 244.2, 402.0), (407.2, 243.7, 401.0)), (A("end"), (457, 251, 414), (406, 240.5, 401.5))], [(0, 46), (A("end"), 50)])]
+        shot(GIFT, A("gift"), [(0, (410.5, 244.3, 402.4), (407.15, 243.8, 401.05)), (A("gift"), (410.1, 244.2, 402.1), (407.15, 243.8, 401.05))], [(0, 46), (A("gift"), 42)]),
+        shot(LAST, A("end"), [(0, (411.4, 244.3, 402.0), (407.0, 243.8, 401.0)), (A("end"), (457, 251, 414), (406, 240.5, 401.5))], [(0, 46), (A("end"), 50)])]
     dof = lambda at, length, distance, aperture: clip("cinematic:dof", at, length, 2, focus_distance=distance, aperture=aperture)
     return [*shots, dof(FACE, A("face"), 3.0, 1.0), dof(BARS, A("bars"), 4.1, .8), dof(ALONE, A("alone"), 2.6, 1.0), dof(GIFT, A("gift"), 3.3, .8),
             clip("cinematic:letterbox", 0, END, 7), clip("cinematic:transition", 0, 24, 8, transition_type=1), clip("cinematic:transition", AGAIN - 16, 16, 8),
@@ -331,7 +331,7 @@ def score():
 def film():
     fire = keys(*((t, .34 + .05 * math.sin(t * 1.7) + .03 * math.sin(t * .9)) for t in range(CAMP - 20, AGAIN, 3)), kind="float")
     return {"camera": camera(), "replays": [
-        watchman(), *allay(), flower(), crossbow("crossbow_watch", 405.9, F + 13.05, 400.1, 20, 0, CAMP), crossbow("crossbow_snow", 411.5, F + .18, 407.0, 100, BARS + 34, AGAIN), *others(),
+        watchman(), *allay(), flower(), crossbow("crossbow_watch", 405.6, F + 13.05, 400.1, 20, 0, CAMP), crossbow("crossbow_snow", 411.5, F + .18, 407.0, 100, GATE, AGAIN), *others(),
         light("moon", (413.6, 233.6, 408.4), {"intensity": keys((0, 0.), (ALONE, .3), (AGAIN, 0.), interp="constant", kind="float")}, radius=8.0, color=rgb(0x9FBCFF), vl_enabled=False),
         light("fire", (407.5, F + 1.3, 420.5), {"intensity": fire}, radius=14.0, color=rgb(0xFF9A45), vl_enabled=False)]}
 
