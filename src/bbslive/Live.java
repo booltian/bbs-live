@@ -99,6 +99,8 @@ public final class Live implements ClientModInitializer {
 			String line = steps.poll();
 			say("> " + line);
 			step(mc, line);
+			for (int i = 0; i < 40 && line.startsWith("cmd ") && !steps.isEmpty() && steps.peek().startsWith("cmd "); i++)
+				step(mc, steps.poll());     // a set can take thousands of commands: run them in batches, and log only the first
 		} catch (Exception e) {
 			say("ERROR " + e);
 			finish("failed");

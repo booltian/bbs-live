@@ -101,6 +101,16 @@ def person(texture=STEVE):
     return {"id": "bbs:model", "model": "player/steve_bends", "texture": texture, "parts": []}
 
 
+def mob(kind):
+    """A real Minecraft mob, such as "pillager". Its joints turn the other way from person(): +x swings a limb back and tips the head down."""
+    return {"id": "bbs:mob", "mobId": f"minecraft:{kind}", "mobNbt": "", "bone_tracks": False}
+
+
+def sun(*pairs, interp="linear"):
+    """Moves the sun through the film. (tick, hour): 0 sunrise, 6 noon, 12 sunset, 18 midnight."""
+    return clip("bbs:curve", 0, int(pairs[-1][0]), 9, channels={"sun_rotation": keys(*pairs, interp=interp)})
+
+
 def slash(name, tick, length, pos, size, yaw, turn, colour=0xFFFFFF, flip=1):
     """A sword arc: a flat crescent that sweeps by turn=(from, to) degrees, grows a little and fades."""
     def at(angle, k):

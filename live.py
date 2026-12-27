@@ -1,4 +1,4 @@
-"""Drives the "BBS Test" copy of Minecraft without the screen. Example films: ambush.py and eyes.py, made with kit.py.
+"""Drives the "BBS Test" copy of Minecraft without the screen. Example films: watchman.py, ambush.py and eyes.py, made with kit.py.
 
 python live.py build            compile the add-on (the game must be closed)
 python live.py start [world]    install the add-on, start the game hidden and wait for the world
@@ -47,7 +47,7 @@ def zombie_skin():
     skin.save(TEXTURES / "zombie.png")
 
 
-def run(text, timeout=600):
+def run(text, timeout=3600):      # a minute of film in Full HD with motion blur can take 20 minutes
     INBOX.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     name = str(time.time_ns())

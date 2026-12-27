@@ -6,23 +6,34 @@ BBS Live builds the set, plays the film and exports the video, while Minecraft r
 It drives [BBS FS](https://modrinth.com/mod/bbs-fs), the animation mod. Films made here are normal BBS films, so you can
 open them in the BBS editor and carry on by hand.
 
-![The hero meets three zombies at a broken gate](media/gate.jpg)
+![Sunrise behind a pillager outpost on a snowy peak above the clouds](media/watchman-dawn.jpg)
 
-| `ambush.py`: a 12-second sword fight | | `eyes.py`: first person |
+## The examples
+
+Every pose, cut, light, sound and block is in the script.
+
+**`watchman.py`: a day in the life of a pillager.** One minute, no fighting. He hears an allay in its cage all day, lets it go at
+night, and finds out in the morning whether it comes back. Real Minecraft mobs, a sun that crosses the sky in one shot, and
+a tune played on note blocks. Its mountain takes about two minutes to build.
+
+| ![The watchman looks down at the cage](media/watchman-ledge.jpg) | ![The allay is free, under northern lights](media/watchman-free.jpg) | ![A flower](media/watchman-gift.jpg) |
 |---|---|---|
+
+**`ambush.py`: a 12-second sword fight**, animated joint by joint, with hit-stops, sword arcs and camera shake. **`eyes.py`**
+is the same place seen through the hero's eyes.
+
 | ![Uppercut](media/uppercut.jpg) | ![Dash](media/dash.jpg) | ![Through the hero's eyes](media/eyes.jpg) |
+|---|---|---|
 
-<!-- When publishing: edit this file on GitHub and drag ambush.mp4 and eyes.mp4 in here, so they play on the page. -->
-
-Both are complete examples: every pose, cut, light and sound is in the script.
+<!-- When publishing: edit this file on GitHub and drag the three videos in here, so they play on the page. -->
 
 ## What you can control
 
-- **Actors**: position, joint-by-joint poses (elbows and knees too), any player skin, held items
+- **Actors**: players with any skin (elbows and knees too) or real Minecraft mobs, posed joint by joint, with held items
 - **Camera**: moves, cuts, zoom, roll, focus blur, shake, letterbox, speed lines, afterimages
 - **First person**: the view through an actor's eyes, with the hand, hotbar and hearts
-- **Light**: coloured lights that exist only in the film
-- **Sound and particles**: any Minecraft command, on any tick; the game's sound goes into the video
+- **Light**: coloured lights that exist only in the film, and the sun, moved smoothly through the day
+- **Sound, music and particles**: any Minecraft command, on any tick; the game's sound goes into the video
 - **The set**: built with commands before the film starts
 
 It also fixes one bug: the BBS POV add-on loses the first-person hand when shaders are on. With BBS Live installed, it shows.
@@ -46,7 +57,7 @@ python setup.py "$env:APPDATA\PrismLauncher\instances\BBS Test"
 ```
 
 **2. Start it once by hand.** Open "BBS Test" in Prism Launcher and create a creative world called `New World`. Use a fresh
-world: the examples build in it, set the time to midnight and turn off mob spawning.
+world: the examples build in it, change the time and turn off mob spawning.
 
 **3. Make the shader pack for film lights.** In the world, press <kbd>0</kbd> to open BBS, then open its settings, the
 lightbulb tab and **Shader Patcher**. Pick Complementary and the patch for it, press **Validate**, then **Patch**. Leave BBS,
@@ -109,17 +120,17 @@ python first.py
 python live.py run films/first.job
 ```
 
-20 ticks make one second. Yaw 0 looks south (+z). In a pose, +x swings a limb forward.
+20 ticks make one second. Yaw 0 looks south (+z). In a pose, +x swings a limb forward; on a mob it swings back.
 
 ## The building blocks (`kit.py`)
 
 | Block | What it makes |
 |---|---|
-| `actor`, `person` | a player with a skin, item, path and poses |
+| `actor`, with `person` or `mob` | a player with a skin, or a real mob, with an item, path and poses |
 | `pose`, `poses`, `keys` | joint angles in degrees, and how things change over time |
 | `shot`, `impact` | a camera shot; a white flash with a punch-in for hits |
 | `first_person`, `pov` | an actor to look through, and the shot that does it |
-| `light`, `slash` | a film light; a sword arc |
+| `light`, `sun`, `slash` | a film light; the time of day; a sword arc |
 | `command` | any Minecraft command at a tick |
 | `clip` | any other BBS camera clip, such as `cinematic:shake` |
 | `stage`, `save` | the set, and the files `live.py` runs |
@@ -142,19 +153,24 @@ A job is a text file with one step per line. `save()` writes one for you, but yo
 | `shaders on`/`off`, `pack <name>` | shaders |
 | `show`, `hide`, `window <file.png>` | bring the game window back, hide it, or take a picture of all of it |
 
-Export at 1280x720 without motion blur while you work. Full HD with motion blur took about eight times as long here.
+A job may take up to an hour. Export at 1280x720 without motion blur while you work. Full HD with motion blur took about eight times as long here.
 
 ## Things we learned
 
+- **Quiet scenes**: alternate wide shots and close-ups, move the camera a little and slowly, and act with small head turns. A Minecraft face cannot change, so a pause does the work.
+- **Music**: put every cut on a beat. In `watchman.py` one beat is 16 ticks.
+- **Sound that vanishes**: Minecraft sends a sound only to players within 16 blocks. Move the player along with the camera (`tp`), as a spectator so nobody sees them.
+- **Mobs**: a held item does not follow a posed arm. `watchman.py` uses a separate prop for the flower.
 - **Hits**: show a clear wind-up, freeze both fighters for about 4 ticks on contact, then send the loser flying.
 - **Flashes**: two ticks of white is enough.
 - **Lights**: an intensity of 0.2 to 0.5 is plenty; 2 burns out. For a light that must reach fighters behind a sword arc, set `shadows=False`.
-- **Sets**: clouds cut through anything near height 200. The examples stand at 240.
+- **Sets**: clouds cut through anything near height 200. The examples stand at 230 or higher, and `watchman.py` uses the clouds as a sea.
 - **Changing a set**: use `close` first. BBS puts back every block that changed while a film was open.
 
 ## Undo what the examples change
 
-They leave an arena in the sky around x 100, z 6, and your first film leaves a platform around x 0, z 0. To put the world's rules back, run these in the game chat:
+They leave an arena in the sky around x 100, z 6, a mountain around x 406, z 408 with peaks around it, and your first film a
+platform around x 0, z 0. They also leave you in spectator or creative mode. To put the world's rules back, run these in the game chat:
 
 ```
 /gamerule advance_time true
@@ -169,8 +185,12 @@ They leave an arena in the sky around x 100, z 6, and your first film leaves a p
 - [Guide To BBS Mod](https://www.youtube.com/watch?v=IVzgFtnM6WU) by SEasYOS
 - [Easiest way to make a fight scene](https://www.youtube.com/watch?v=32bbkmBFlN8) by Ch. Pro Gaming
 
-Made by others with BBS, not with this tool:
+Made by others with BBS, not with this tool (their titles or descriptions say so):
 
+- [ASH, official trailer](https://www.youtube.com/watch?v=wu7KfsYlTyk), a crime series by Harvin Navarin, made with BBS FS and IRLights
+- [Love In Paradise](https://www.youtube.com/watch?v=immDBXh7lrw), a scene from EPIC: The Musical by KatOnline
+- [VERITY, behind the scenes](https://www.youtube.com/watch?v=_orOsTpj-G4) by Mob +
+- [Before I Met You](https://www.youtube.com/watch?v=_juurb0Az8M), a remix of a short film by Lui
 - [PILLAGER ATTACK!](https://www.youtube.com/watch?v=FzIJ-OgWb10), a short film by FieryPERSN
 - [BBS FSPaint cinematic showcase](https://www.youtube.com/watch?v=rcmECw36XAo) by mandarinov1
 
