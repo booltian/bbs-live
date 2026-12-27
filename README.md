@@ -6,28 +6,37 @@ BBS Live builds the set, plays the film and exports the video, while Minecraft r
 It drives [BBS FS](https://modrinth.com/mod/bbs-fs), the animation mod. Films made here are normal BBS films, so you can
 open them in the BBS editor and carry on by hand.
 
-![Sunrise behind a pillager outpost on a snowy peak above the clouds](media/watchman-dawn.jpg)
+![A sunrise over a pillager outpost, an allay flying free at night, a sword fight, the same fight in first person, and a flower for a pillager](media/demo.webp)
 
-## The examples
+_All of it was filmed in the game with BBS Live, while the game had no window._
 
-Every pose, cut, light, sound and block is in the script.
+<!-- When this repo goes public: add the star line and the badges from Pepperglow and Spicepaper under the title. -->
 
-**`watchman.py`: a day in the life of a pillager.** One minute, no fighting. He hears an allay in its cage all day, lets it go at
-night, and finds out in the morning whether it comes back. Real Minecraft mobs, a sun that crosses the sky in one shot, and
-a tune played on note blocks. Its mountain takes about two minutes to build.
+## 🎬 Films
 
-| ![The watchman looks down at the cage](media/watchman-ledge.jpg) | ![The allay is free, under northern lights](media/watchman-free.jpg) | ![A flower](media/watchman-gift.jpg) |
-|---|---|---|
+Every pose, cut, light, sound and block is in the script. Turn the sound on.
 
-**`ambush.py`: a 12-second sword fight**, animated joint by joint, with hit-stops, sword arcs and camera shake. **`eyes.py`**
-is the same place seen through the hero's eyes.
+### A day in the life of a pillager
 
-| ![Uppercut](media/uppercut.jpg) | ![Dash](media/dash.jpg) | ![Through the hero's eyes](media/eyes.jpg) |
-|---|---|---|
+https://github.com/user-attachments/assets/2c685fc2-acdb-405a-b773-2595ff5c02e6
 
-<!-- When publishing: edit this file on GitHub and drag the three videos in here, so they play on the page (10 MB each at most on a free plan). -->
+One minute, no fighting. He hears an allay in its cage all day, lets it go at night, and finds out in the morning whether it
+comes back. Real Minecraft mobs, a sun that crosses the sky in one shot, and a tune played on note blocks. Its mountain takes
+about two minutes to build. Script: [`watchman.py`](watchman.py)
 
-## What you can control
+### A sword fight
+
+https://github.com/user-attachments/assets/bdc67c4e-e076-4314-b970-572e88a159e4
+
+Twelve seconds, animated joint by joint, with hit-stops, sword arcs and camera shake. Script: [`ambush.py`](ambush.py)
+
+### Through the hero's eyes
+
+https://github.com/user-attachments/assets/5dbb36e2-2575-4ed7-a327-16df408077a8
+
+The same place in first person, with the hand, hotbar and hearts. Script: [`eyes.py`](eyes.py)
+
+## ✨ Features
 
 - **Actors**: players with any skin (elbows and knees too) or real Minecraft mobs, posed joint by joint, with held items
 - **Camera**: moves, cuts, zoom, roll, focus blur, shake, letterbox, speed lines, afterimages
@@ -38,7 +47,19 @@ is the same place seen through the hero's eyes.
 
 It also fixes one bug: the BBS POV add-on loses the first-person hand when shaders are on. With BBS Live installed, it shows.
 
-## What you need
+## 📸 Screenshots
+
+| A sun you can move | Lights that exist only in the film |
+|:---:|:---:|
+| ![Sunrise behind a pillager outpost on a snowy peak above the clouds](media/watchman-dawn.jpg) | ![The allay is free, under northern lights](media/watchman-free.jpg) |
+| **Real mobs that act** | **Cameras anywhere** |
+| ![The pillager holds the flower the allay brought](media/watchman-gift.jpg) | ![The watchman looks down at the cage](media/watchman-ledge.jpg) |
+| **Fights, joint by joint** | **First person** |
+| ![Uppercut](media/uppercut.jpg) | ![Through the hero's eyes](media/eyes.jpg) |
+
+## ⚙️ Install
+
+### What you need
 
 - Windows and Minecraft: Java Edition
 - [Prism Launcher](https://prismlauncher.org), installed for your user in its normal folder, signed in to your account
@@ -47,7 +68,7 @@ It also fixes one bug: the BBS POV add-on loses the first-person hand when shade
 
 BBS Live is made for one exact set of versions, which the setup script installs. It has been tested on one PC.
 
-## Set up
+### Set up
 
 **1. Make the game copy.** Close Prism Launcher, then run this in PowerShell from this folder. It makes a separate Minecraft
 1.21.11 called "BBS Test" and downloads the mods from Modrinth. Your other copies are not touched.
@@ -69,7 +90,7 @@ press <kbd>O</kbd> and choose the pack ending in `_IRLights`. The game freezes f
 python live.py build
 ```
 
-## Make a film
+## 🎛️ Usage
 
 Start the game. No window appears; the command ends when the world is ready.
 
@@ -122,7 +143,7 @@ python live.py run films/first.job
 
 20 ticks make one second. Yaw 0 looks south (+z). In a pose, +x swings a limb forward; on a mob it swings back.
 
-## The building blocks (`kit.py`)
+## 🧱 The building blocks (`kit.py`)
 
 | Block | What it makes |
 |---|---|
@@ -135,7 +156,7 @@ python live.py run films/first.job
 | `clip` | any other BBS camera clip, such as `cinematic:shake` |
 | `stage`, `save` | the set, and the files `live.py` runs |
 
-## Jobs
+## 📋 Jobs
 
 A job is a text file with one step per line. `save()` writes one for you, but you can write your own.
 
@@ -155,7 +176,7 @@ A job is a text file with one step per line. `save()` writes one for you, but yo
 
 A job may take up to an hour. Export at 1280x720 without motion blur while you work. Full HD with motion blur took about eight times as long here.
 
-## Things we learned
+## 💡 Things we learned
 
 - **Quiet scenes**: alternate wide shots and close-ups, move the camera a little and slowly, and act with small head turns. A Minecraft face cannot change, so a pause does the work.
 - **Music**: put every cut on a beat. In `watchman.py` one beat is 16 ticks.
@@ -168,7 +189,7 @@ A job may take up to an hour. Export at 1280x720 without motion blur while you w
 - **Sets**: clouds cut through anything near height 200. The examples stand at 230 or higher, and `watchman.py` uses the clouds as a sea.
 - **Changing a set**: use `close` first. BBS puts back every block that changed while a film was open.
 
-## Undo what the examples change
+## ↩️ Undo what the examples change
 
 They leave an arena in the sky around x 100, z 6, a mountain around x 406, z 408 with peaks around it, and your first film a
 platform around x 0, z 0. They also leave you in spectator or creative mode. To put the world's rules back, run these in the game chat:
@@ -179,7 +200,7 @@ platform around x 0, z 0. They also leave you in spectator or creative mode. To 
 /gamerule spawn_mobs true
 ```
 
-## Learn BBS
+## 📚 Learn BBS
 
 - [The Ultimate Guide to BBS mod](https://www.youtube.com/watch?v=X7bTb7QI-V8), [How to animate in Minecraft](https://www.youtube.com/watch?v=5IcL8DbkA2Y) and [Fighting, pt. 1](https://www.youtube.com/watch?v=pS5iRFGyZXM) by McHorse, who made BBS
 - [BBS FS, a version for creating animations](https://www.youtube.com/watch?v=yY5uE3PVd5Y) by McHorse
