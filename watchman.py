@@ -48,7 +48,7 @@ def hill(cx, cz, radius, top, flat, seed, step=1, base=190):
 def build_set():
     tx, ty, tz = TOWER
     c = ["time set 0", "weather clear", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false"]
-    c += [f"fill {x} {y} {z} {x + 23} {y + 11} {z + 23} air" for x in range(358, 454, 24) for z in range(360, 456, 24) for y in range(F, 266, 12)]
+    c += [f"fill {x} {y} {z} {x + 23} {y + 11} {z + 23} air" for x in range(358, 454, 24) for z in range(360, 456, 24) for y in range(190, 266, 12)]
     c += hill(GX, GZ, 48, G, 24, 3)
     c += [f"fillbiome {x} {y} {z} {x + 23} {y + 23} {z + 23} snowy_taiga" for x in range(358, 454, 24) for z in range(360, 456, 24) for y in (190, 214, 238)]
     c += [f"place template pillager_outpost/watchtower {tx} {ty} {tz}", f"place template pillager_outpost/feature_cage2 411 {F} 402",
@@ -59,8 +59,9 @@ def build_set():
           *(f"fill {a} {F + 1} {b} {c_} {F + 2} {d} iron_bars" for a, b, c_, d in ((413, 405, 413, 406), (416, 405, 416, 406), (414, 404, 415, 404), (414, 407, 415, 407))),
           f"fill 414 {F + 3} 405 415 {F + 3} 406 iron_bars", f"fill 413 {F} 405 413 {F} 406 dark_oak_fence_gate[facing=west]",
           f"setblock 407 {F} 420 campfire", f"fill 404 {F} 422 405 {F} 422 stripped_dark_oak_log[axis=x]", f"fill 409 {F} 422 410 {F} 422 stripped_dark_oak_log[axis=x]"]
-    for x, z in ((385, 392), (383, 400), (388, 384), (396, 381), (427, 388), (430, 396), (384, 424), (390, 431), (425, 428), (431, 420), (380, 410), (412, 383)):
-        c.append(f"place feature spruce {x} {F} {z}")
+    # on the ground, not at F: the hill already slopes here. Only where the slope is gentle, or no spruce grows
+    for x, z in ((385, 392), (383, 400), (390, 386), (396, 381), (427, 390), (430, 396), (384, 424), (390, 431), (425, 428), (431, 420), (380, 410), (412, 383)):
+        c.append(f"execute positioned {x} {F} {z} positioned over motion_blocking_no_leaves run place feature spruce ~ ~ ~")
     c += [f"place feature freeze_top_layer {x} {F} {z}" for x in range(352, 464, 16) for z in range(352, 464, 16)]
     c += [f"setblock 406 {F + 13} 400 air", f"setblock 406 {F + 14} 400 air", "kill @e[type=item,x=406,y=230,z=408,distance=..60]"]
     return stage(406, F + 20, 408, *c)
