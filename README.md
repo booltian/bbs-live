@@ -18,7 +18,7 @@ Every pose, cut, light, sound and block is in the script. Turn the sound on.
 
 ### A day in the life of a pillager
 
-https://github.com/user-attachments/assets/2c685fc2-acdb-405a-b773-2595ff5c02e6
+https://github.com/user-attachments/assets/b08832bc-dc86-44cc-8824-98b866f1acb2
 
 One minute, no fighting. He hears an allay in its cage all day, lets it go at night, and finds out in the morning whether it
 comes back. Real Minecraft mobs, a sun that crosses the sky in one shot, and a tune played on note blocks. Its mountain takes
