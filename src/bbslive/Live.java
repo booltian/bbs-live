@@ -28,6 +28,7 @@ import org.lwjgl.openal.AL10;
 
 import java.io.File;
 import java.io.InputStream;
+import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -46,8 +47,12 @@ import java.util.stream.Stream;
  * Minecraft names are intermediary (class_310 = the client): it compiles against the jar Fabric already made.
  */
 public final class Live implements ClientModInitializer {
+	private static final Path DIR = dir();
+	public static boolean hidden = startedHidden();   // WindowMixin asks before there is a window
+	private static RandomAccessFile running;
+
 	private Path inbox, out;
-	private boolean hidden, ready;
+	private boolean ready;
 	private String job;
 	private final Deque<String> steps = new ArrayDeque<>();
 	private final StringBuilder log = new StringBuilder();
@@ -57,16 +62,28 @@ public final class Live implements ClientModInitializer {
 	private long exportStart;
 	private final Map<class_304, Integer> held = new HashMap<>();
 
+	private static Path dir() {
+		try (InputStream in = Live.class.getResourceAsStream("/dir.txt")) {
+			return Path.of(new String(in.readAllBytes(), StandardCharsets.UTF_8).strip());
+		} catch (Exception e) {
+			throw new IllegalStateException("bbs-live has no folder", e);
+		}
+	}
+
+	/** live.py start leaves this mark; an old one (a start that failed) must not hide a game the user opens. */
+	private static boolean startedHidden() {
+		File mark = DIR.resolve("hide").toFile();
+		boolean fresh = System.currentTimeMillis() - mark.lastModified() < 180_000;
+		mark.delete();
+		return fresh;
+	}
+
 	@Override
 	public void onInitializeClient() {
-		try (InputStream in = Live.class.getResourceAsStream("/dir.txt")) {
-			Path dir = Path.of(new String(in.readAllBytes(), StandardCharsets.UTF_8).strip());
-			inbox = Files.createDirectories(dir.resolve("inbox"));
-			out = Files.createDirectories(dir.resolve("out"));
-			// live.py start leaves this mark; an old one (a start that failed) must not hide a game the user opens
-			File mark = dir.resolve("hide").toFile();
-			hidden = System.currentTimeMillis() - mark.lastModified() < 180_000;
-			mark.delete();
+		try {
+			inbox = Files.createDirectories(DIR.resolve("inbox"));
+			out = Files.createDirectories(DIR.resolve("out"));
+			running = new RandomAccessFile(DIR.resolve("running").toFile(), "rw");   // Windows lets nobody delete it while the game is open: that is how live.py knows
 		} catch (Exception e) {
 			System.err.println("bbs-live is off: " + e);
 			return;
@@ -91,7 +108,8 @@ public final class Live implements ClientModInitializer {
 			if (exporting) {
 				if (cancelled == null) return;
 				exporting = false;
-				if (cancelled) throw new IllegalStateException("BBS cancelled the export");
+				if (cancelled) throw new IllegalStateException("BBS cancelled the export. Is FFmpeg installed and on your PATH? "
+					+ "After installing it, close Prism Launcher and this terminal and open them again. The game's own log says more: logs/latest.log");
 				say("video " + newestVideo());
 			}
 			if (wait > 0) { wait--; return; }

@@ -62,16 +62,20 @@ It also fixes one bug: the BBS POV add-on loses the first-person hand when shade
 ### What you need
 
 - Windows and Minecraft: Java Edition
-- [Prism Launcher](https://prismlauncher.org), installed for your user in its normal folder, signed in to your account
-- [Python](https://www.python.org) 3.10 or newer, with Pillow: `pip install pillow`
-- [FFmpeg](https://ffmpeg.org) on your PATH (BBS uses it to write videos)
+- [Prism Launcher](https://prismlauncher.org), installed for your user in its normal folder, signed in to your account. Let it download Java by itself
+  (it does, unless you chose a Java of your own): BBS Live is built with that one
+- [Python](https://www.python.org/downloads/) 3.10 or newer, on your PATH, with Pillow: `python -m pip install pillow`. Not the one from the Microsoft Store:
+  Windows can hide the files it makes from Prism Launcher
+- [FFmpeg](https://ffmpeg.org) on your PATH (BBS uses it to write videos). Just installed it? Close Prism Launcher and PowerShell, and open them again
 
 BBS Live is made for one exact set of versions, which the setup script installs. It has been tested on one PC.
 
 ### Set up
 
-**1. Make the game copy.** Close Prism Launcher, then run this in PowerShell from this folder. It makes a separate Minecraft
-1.21.11 called "BBS Test" and downloads the mods from Modrinth. Your other copies are not touched.
+Get BBS Live with **Code → Download ZIP** and unpack it into a folder that can stay where it is. The commands below are for PowerShell, in that folder.
+
+**1. Make the game copy.** Close Prism Launcher first. This makes a separate Minecraft 1.21.11 called "BBS Test" and downloads the
+mods from Modrinth. Your other copies are not touched. If a download breaks off, run it again.
 
 ```powershell
 python setup.py "$env:APPDATA\PrismLauncher\instances\BBS Test"
@@ -84,7 +88,7 @@ world: the examples build in it, change the time and turn off mob spawning.
 lightbulb tab and **Shader Patcher**. Pick Complementary and the patch for it, press **Validate**, then **Patch**. Leave BBS,
 press <kbd>O</kbd> and choose the pack ending in `_IRLights`. The game freezes for a few seconds the first time.
 
-**4. Build BBS Live.** Close the game first.
+**4. Build BBS Live.** Close the game first. If you ever move the folder, do this step again.
 
 ```powershell
 python live.py build
@@ -92,7 +96,8 @@ python live.py build
 
 ## 🎛️ Usage
 
-Start the game. No window appears; the command ends when the world is ready.
+Start the game. Prism Launcher shows its small "Please wait" window for a few seconds. The game itself shows none and leaves your mouse
+alone. The command ends when the world is ready.
 
 ```powershell
 python live.py start
@@ -176,7 +181,7 @@ A job is a text file with one step per line. `save()` writes one for you, but yo
 
 A job may take up to an hour. Export at 1280x720 without motion blur while you work. Full HD with motion blur took about eight times as long here.
 
-## 💡 Things we learned
+## 💡 Things I learned
 
 - **Quiet scenes**: alternate wide shots and close-ups, move the camera a little and slowly, and act with small head turns. A Minecraft face cannot change, so a pause does the work.
 - **Music**: put every cut on a beat. In `watchman.py` one beat is 16 ticks.
@@ -224,6 +229,8 @@ BBS Live only drives these mods. None of their files are in this repo; the setup
 - [BBS Cinematic Addon](https://modrinth.com/mod/bbs-cinematic-addon), [BBS POV Add-on](https://modrinth.com/mod/bbs-pov-add-on) and [IRLights BBS Addon](https://modrinth.com/mod/irlights-bbs-addon)
 - [Iris](https://modrinth.com/mod/iris), [Sodium](https://modrinth.com/mod/sodium), [Fabric API](https://modrinth.com/mod/fabric-api) and [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined)
 
-The zombie skin is made on your PC from your own copy of the game. The sword arc picture is ours.
+The zombie skin is made on your PC from your own copy of the game. The sword arc picture was made for this project.
+
+BBS Live was made with an AI, Claude.
 
 BBS Live is under the [MIT licence](LICENSE). It is not made or approved by Mojang, Microsoft or the makers of these mods.

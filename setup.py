@@ -42,8 +42,12 @@ def save(version, folder):
     print("ok", f["filename"], len(data) // 1024, "KB")
 
 
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
 root = Path(sys.argv[1])
-if root.exists():
+if not root.parent.exists():
+    sys.exit(f"{root.parent} is not there. Start Prism Launcher once, then close it and run this again.")
+if (root / "instance.cfg").exists():      # written last: a setup that broke off can simply run again
     sys.exit(f"{root} already exists; nothing changed.")
 game = root / "minecraft"
 for vid, folder in FILES.items():

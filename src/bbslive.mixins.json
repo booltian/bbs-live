@@ -2,6 +2,6 @@
   "required": true,
   "package": "bbslive.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["IrisHandMixin"],
+  "client": ["IrisHandMixin", "WindowMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -5,6 +5,7 @@ out/
 films/
 *.jar
 hide
+running
 __pycache__/
 # Videos go on the GitHub page, not in Git
 *.mp4
