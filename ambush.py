@@ -36,7 +36,8 @@ def build_set():
         c.append(f"fill {x} {Y + random.randint(3, 7)} {CZ+20} {x} {Y+7} {CZ+20} air")
     for x in (-4, 4):
         c += [f"setblock {CX+x} {Y+3} {CZ+19} soul_wall_torch[facing=north]", f"setblock {CX+x} {Y} {CZ+18} soul_lantern"]
-    c.append(f"kill @e[type=item,x={CX},y={Y},z={CZ+6},distance=..40]")       # lanterns that fell off during a rebuild
+    # monsters from earlier nights, and lanterns that fell off during a rebuild: into the void, as a kill leaves smoke and loot behind
+    c.append(f"tp @e[type=!player,x={CX},y={Y},z={CZ+6},distance=..60] {CX} -300 {CZ}")
     return stage(X, Y + 9, Z, *c)
 
 
