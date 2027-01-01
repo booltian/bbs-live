@@ -1,5 +1,9 @@
 # BBS Live
 
+🌟 Like it? Starring the project helps more people find it!
+
+[![Github Stars badge](https://img.shields.io/github/stars/booltian/bbs-live?logo=github&style=social)](https://github.com/booltian/bbs-live/) [![Github Issues badge](https://img.shields.io/github/issues/booltian/bbs-live?logo=github)](https://github.com/booltian/bbs-live/issues)
+
 Make Minecraft films from files. You describe a scene in a short Python script (actors, poses, camera, lights, sound), and
 BBS Live builds the set, plays the film and exports the video, while Minecraft runs with no window and no sound.
 
@@ -9,8 +13,6 @@ open them in the BBS editor and carry on by hand.
 ![A sunrise over a pillager outpost, an allay flying free at night, a sword fight, the same fight in first person, and a flower for a pillager](media/demo.webp)
 
 _All of it was filmed in the game with BBS Live, while the game had no window._
-
-<!-- When this repo goes public: add the star line and the badges from Pepperglow and Spicepaper under the title. -->
 
 ## 🎬 Films
 
@@ -41,7 +43,7 @@ The same place in first person, with the hand, hotbar and hearts. Script: [`eyes
 - **Actors**: players with any skin (elbows and knees too) or real Minecraft mobs, posed joint by joint, with held items
 - **Camera**: moves, cuts, zoom, roll, focus blur, shake, letterbox, speed lines, afterimages
 - **First person**: the view through an actor's eyes, with the hand, hotbar and hearts
-- **Light**: coloured lights that exist only in the film, and the sun, moved smoothly through the day
+- **Light**: colored lights that exist only in the film, and the sun, moved smoothly through the day
 - **Sound, music and particles**: any Minecraft command, on any tick; the game's sound goes into the video
 - **The set**: built with commands before the film starts
 
@@ -233,4 +235,4 @@ The zombie skin is made on your PC from your own copy of the game. The sword arc
 
 BBS Live was made with an AI, Claude.
 
-BBS Live is under the [MIT licence](LICENSE). It is not made or approved by Mojang, Microsoft or the makers of these mods.
+BBS Live is under the [MIT license](LICENSE). It is not made or approved by Mojang, Microsoft or the makers of these mods.
