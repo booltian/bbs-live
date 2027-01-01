@@ -63,7 +63,7 @@ It also fixes one bug: the BBS POV add-on loses the first-person hand when shade
 
 ### What you need
 
-- Windows and Minecraft: Java Edition
+- Windows and Minecraft: Java Edition. The game copy may use up to 6 GB of memory
 - [Prism Launcher](https://prismlauncher.org), installed for your user in its normal folder, signed in to your account. Let it download Java by itself
   (it does, unless you chose a Java of your own): BBS Live is built with that one
 - [Python](https://www.python.org/downloads/) 3.10 or newer, on your PATH, with Pillow: `python -m pip install pillow`. Not the one from the Microsoft Store:
@@ -84,7 +84,7 @@ python setup.py "$env:APPDATA\PrismLauncher\instances\BBS Test"
 ```
 
 **2. Start it once by hand.** Open "BBS Test" in Prism Launcher and create a creative world called `New World`. Use a fresh
-world: the examples build in it, change the time and turn off mob spawning.
+world, never one you care about: the films replace blocks, remove mobs, change the time and turn off mob spawning.
 
 **3. Make the shader pack for film lights.** In the world, press <kbd>0</kbd> to open BBS, then open its settings, the
 lightbulb tab and **Shader Patcher**. Pick Complementary and the patch for it, press **Validate**, then **Patch**. Leave BBS,
@@ -165,7 +165,8 @@ python live.py run films/first.job
 
 ## 📋 Jobs
 
-A job is a text file with one step per line. `save()` writes one for you, but you can write your own.
+A job is a text file with one step per line. `save()` writes one for you, but you can write your own. Write full paths to files, and film names
+without spaces.
 
 | Step | What it does |
 |---|---|
@@ -228,8 +229,10 @@ Made by others with BBS, not with this tool (their titles or descriptions say so
 BBS Live only drives these mods. None of their files are in this repo; the setup script downloads them from their Modrinth pages.
 
 - [BBS FS](https://modrinth.com/mod/bbs-fs) by Wemppy, based on [BBS mod](https://modrinth.com/mod/bbs-mod) by McHorse
-- [BBS Cinematic Addon](https://modrinth.com/mod/bbs-cinematic-addon), [BBS POV Add-on](https://modrinth.com/mod/bbs-pov-add-on) and [IRLights BBS Addon](https://modrinth.com/mod/irlights-bbs-addon)
-- [Iris](https://modrinth.com/mod/iris), [Sodium](https://modrinth.com/mod/sodium), [Fabric API](https://modrinth.com/mod/fabric-api) and [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined)
+- [BBS Cinematic Addon](https://modrinth.com/mod/bbs-cinematic-addon) by SG7997, [BBS POV Add-on](https://modrinth.com/mod/bbs-pov-add-on) by Glaxium and
+  [IRLights BBS Addon](https://modrinth.com/mod/irlights-bbs-addon) by qualet
+- [Iris](https://modrinth.com/mod/iris) by coderbot and IMS, [Sodium](https://modrinth.com/mod/sodium) by jellysquid3, [Fabric API](https://modrinth.com/mod/fabric-api) by FabricMC and
+  [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined) by EminGT
 
 The zombie skin is made on your PC from your own copy of the game. The sword arc picture was made for this project.
 

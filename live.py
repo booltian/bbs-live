@@ -80,7 +80,7 @@ def run(text, timeout=3600, starting=False):      # a minute of film in Full HD 
         closed = not alive and not starting and not result.exists()
         if crash or closed or time.time() > end:
             (INBOX / (name + ".job")).unlink(missing_ok=True)
-            sys.exit(f"the game crashed: {crash.pop()}" if crash else "the game was closed" if closed else "no answer from the game")
+            sys.exit(f"the game crashed: {crash.pop()}" if crash else "the game was closed" if closed else "no answer from the game, it may still be running hidden: python live.py stop")
         time.sleep(0.2)
     state, _, log = result.read_text(encoding="utf8").partition("\n")
     result.unlink()
